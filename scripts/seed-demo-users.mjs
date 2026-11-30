@@ -17,7 +17,22 @@ const env = Object.fromEntries(
 
 const URL = env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = env.SUPABASE_SECRET_KEY;
-const PASSWORD = process.env.DEMO_PASSWORD || "YonelMa2026!";
+// One password per account by default: these go to different people (the
+// shopkeeper, the driver, the founder), so one shared password would mean
+// revoking everybody in order to revoke one. DEMO_PASSWORD forces a shared one.
+const SHARED = process.env.DEMO_PASSWORD || null;
+
+function makePassword() {
+  const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // no I/O - misread when dictated
+  const digits = "23456789";
+  const b = crypto.getRandomValues(new Uint8Array(9));
+  const pick = (set, i) => set[b[i] % set.length];
+  return (
+    [0, 1, 2].map((i) => pick(letters, i)).join("") + "-" +
+    [3, 4, 5].map((i) => pick(digits, i)).join("") + "-" +
+    [6, 7, 8].map((i) => pick(letters, i)).join("")
+  );
+}
 
 const headers = {
   apikey: KEY,
@@ -46,12 +61,12 @@ async function rest(path, init = {}) {
 }
 
 /** Create the auth user, or find the existing one. */
-async function ensureAuthUser(email, name) {
+async function ensureAuthUser(email, name, password) {
   const created = await rest("/auth/v1/admin/users", {
     method: "POST",
     body: JSON.stringify({
       email,
-      password: PASSWORD,
+      password,
       email_confirm: true,
       user_metadata: { full_name: name },
     }),
@@ -61,7 +76,14 @@ async function ensureAuthUser(email, name) {
   // Already registered → look it up.
   const found = await rest(`/auth/v1/admin/users?per_page=200`);
   const match = (found.body?.users ?? []).find((u) => u.email === email);
-  if (match) return match.id;
+  if (match) {
+    // A re-run must hand back credentials that actually work, so reset it.
+    await rest(`/auth/v1/admin/users/${match.id}`, {
+      method: "PUT",
+      body: JSON.stringify({ password, email_confirm: true }),
+    });
+    return match.id;
+  }
 
   throw new Error(`${email}: ${JSON.stringify(created.body)}`);
 }
@@ -73,7 +95,9 @@ async function main() {
   const relayByCode = Object.fromEntries((relays.body ?? []).map((r) => [r.code, r.id]));
 
   for (const u of USERS) {
-    const id = await ensureAuthUser(u.email, u.name);
+    const password = SHARED ?? makePassword();
+    const id = await ensureAuthUser(u.email, u.name, password);
+    u.password = password;
 
     // A customer deliberately gets NO app_users row: absence of a row means
     // "customer, no staff access", which is the safe default in lib/roles.ts.
@@ -105,8 +129,13 @@ async function main() {
     console.log(`✓ ${u.role.padEnd(9)} ${u.email}${u.relay ? ` → ${u.relay}` : ""}`);
   }
 
-  console.log(`\nMot de passe commun : ${PASSWORD}`);
-  console.log("Comptes de démonstration uniquement — à ne pas utiliser en production.");
+  console.log("" + "ROLE".padEnd(10) + "E-MAIL".padEnd(28) + "MOT DE PASSE");
+  for (const u of USERS) {
+    console.log(u.role.padEnd(10) + u.email.padEnd(28) + u.password);
+  }
+  console.log("");
+  console.log("À transmettre à chaque personne par un canal séparé.");
+  console.log("Chacun doit changer son mot de passe à la première connexion.");
 }
 
 main().catch((e) => {
