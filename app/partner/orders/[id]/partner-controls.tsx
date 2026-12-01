@@ -105,7 +105,7 @@ export function PartnerControls({ order }: { order: Order }) {
       )}
       {(incidentSent || order.incident) && (
         <p className="mt-3 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700 font-medium">
-          Incident enregistré — l'équipe admin a une réclamation ouverte pour cette commande.
+          Incident enregistré — l&apos;équipe admin a une réclamation ouverte pour cette commande.
         </p>
       )}
     </Card>

@@ -176,7 +176,7 @@ export default function BookPage() {
             Voir mes envois
           </Link>
           <Link href="/dashboard" className="h-12 rounded-full border border-line bg-card font-semibold text-ink flex items-center justify-center hover:border-brand/40 transition">
-            Retour à l'accueil
+            Retour à l&apos;accueil
           </Link>
         </div>
       </div>

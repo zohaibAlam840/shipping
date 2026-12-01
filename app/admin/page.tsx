@@ -147,7 +147,7 @@ export default async function AdminPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display font-bold text-ink">Chiffre d'affaires</h2>
+            <h2 className="font-display font-bold text-ink">Chiffre d&apos;affaires</h2>
             <span className="text-xs font-medium text-muted">6 derniers mois · commandes payées</span>
           </div>
           <BarChart data={monthly} valuePrefix="€" />

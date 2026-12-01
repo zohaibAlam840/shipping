@@ -49,8 +49,8 @@ export default function SignupPage() {
               </Field>
               <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted">
                 <input name="consent" type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--brand)]" />
-                J'accepte la politique de confidentialité et je consens à ce que
-                YonelMa traite mes données pour fournir le service d'expédition (RGPD).
+                J&apos;accepte la politique de confidentialité et je consens à ce que
+                YonelMa traite mes données pour fournir le service d&apos;expédition (RGPD).
               </label>
               {state?.error && (
                 <p className="rounded-xl bg-red-50 border border-red-200 p-3 text-sm font-medium text-red-700">

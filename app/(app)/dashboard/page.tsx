@@ -180,7 +180,7 @@ export default async function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display font-bold text-ink">Activité d'expédition</h2>
+            <h2 className="font-display font-bold text-ink">Activité d&apos;expédition</h2>
             <span className="text-xs font-medium text-muted">6 derniers mois</span>
           </div>
           <BarChart data={monthly} />

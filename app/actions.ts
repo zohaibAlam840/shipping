@@ -475,9 +475,21 @@ export async function loginAdmin(formData: FormData) {
   return { error: "Identifiant ou mot de passe incorrect" };
 }
 
+/**
+ * Sign out of the console.
+ *
+ * A staff member who signed in with their e-mail holds TWO sessions: the
+ * admin_session cookie and a Supabase session. Dropping only the cookie
+ * left them authenticated everywhere else - /merchant, /driver, /dashboard -
+ * and still resolvable by getActor(), so later actions were attributed to
+ * someone who believed they had logged out. Both must go.
+ */
 export async function logoutAdmin() {
   const cookieStore = await cookies();
   cookieStore.delete("admin_session");
+
+  const supabase = await createSupabaseServer();
+  await supabase.auth.signOut();
 }
 
 

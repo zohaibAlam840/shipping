@@ -149,11 +149,11 @@ export default function HomePage() {
               dès <span className="bg-gradient-to-r from-accent to-amber-300 bg-clip-text text-transparent">19 €</span>
               <span className="text-white/90"> — suivis</span>
               <br />
-              jusqu'au bout.
+              jusqu&apos;au bout.
             </h1>
             <p className="anim-fade-up anim-d2 mt-5 max-w-lg text-base text-white/75 sm:text-lg">
               Des prix honnêtes, dépôt de colis ou collecte à domicile partout
-              en France, et un suivi en temps réel pour chaque colis jusqu'aux
+              en France, et un suivi en temps réel pour chaque colis jusqu&apos;aux
               mains de votre famille.
             </p>
             <div className="anim-fade-up anim-d3 mt-9 flex flex-col gap-3 sm:flex-row">

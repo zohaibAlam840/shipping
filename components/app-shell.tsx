@@ -20,18 +20,24 @@ export function AppShell({
   items,
   title,
   accent,
+  loginHref = "/login",
   children,
 }: {
   items: NavItem[];
   title: string;
   accent?: string; // small role tag next to the logo
+  /** Where signing out lands. The console has its own login page. */
+  loginHref?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  // This shell is shared by the customer, merchant, driver, partner and
+  // admin areas, so signing out has to end every session, not just the
+  // console cookie, and land on the login page of the area you were in.
   const handleLogout = async () => {
     await logoutAdmin();
-    router.push("/admin/login");
+    router.push(loginHref);
     router.refresh();
   };
   const isActive = (item: NavItem) =>

@@ -23,31 +23,43 @@ export function Donut({
   const total = segments.reduce((s, x) => s + x.value, 0) || 1;
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
-  let offset = 0;
+
+  // Each arc starts where the previous one ended. Accumulated up front:
+  // advancing a counter inside the JSX would mutate during render, which
+  // React forbids and the lint rule catches.
+  const arcs = segments.reduce<(Segment & { len: number; offset: number })[]>(
+    (acc, seg) => {
+      const prev = acc[acc.length - 1];
+      return [
+        ...acc,
+        {
+          ...seg,
+          len: (seg.value / total) * c,
+          offset: prev ? prev.offset + prev.len : 0,
+        },
+      ];
+    },
+    [],
+  );
 
   return (
     <div className="flex items-center gap-5">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="shrink-0 -rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={thickness} />
-        {segments.map((seg) => {
-          const len = (seg.value / total) * c;
-          const el = (
-            <circle
-              key={seg.label}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={thickness}
-              strokeDasharray={`${len} ${c - len}`}
-              strokeDashoffset={-offset}
-              strokeLinecap="butt"
-            />
-          );
-          offset += len;
-          return el;
-        })}
+        {arcs.map((arc) => (
+          <circle
+            key={arc.label}
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            stroke={arc.color}
+            strokeWidth={thickness}
+            strokeDasharray={`${arc.len} ${c - arc.len}`}
+            strokeDashoffset={-arc.offset}
+            strokeLinecap="butt"
+          />
+        ))}
       </svg>
       {(centerValue || segments.length > 0) && (
         <div className="min-w-0 flex-1">

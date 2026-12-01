@@ -31,7 +31,7 @@ export default function AdminLayout({
   }
 
   return (
-    <AppShell items={NAV} title="YonelMa Admin" accent="Admin">
+    <AppShell items={NAV} title="YonelMa Admin" accent="Admin" loginHref="/admin/login">
       {children}
     </AppShell>
   );

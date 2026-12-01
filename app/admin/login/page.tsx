@@ -124,7 +124,7 @@ export default function AdminLoginPage() {
         </Card>
 
         <p className="mt-8 text-center text-xs text-muted">
-          Sécurisé par la configuration d'environnement.
+          Sécurisé par la configuration d&apos;environnement.
         </p>
       </div>
     </div>
